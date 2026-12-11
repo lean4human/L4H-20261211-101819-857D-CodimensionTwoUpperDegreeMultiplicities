@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Generation three is included and concerns edges. Generation two is outside the range of the source conjecture.",
+      "clause": "generation-range",
+      "conclusion": "Each admissible generation satisfies the whole conjunction of four count identities and the zero count for larger degrees.",
+      "definitions": "Generation is the step index of the deterministic recursion, and its dimension equals that index.",
+      "dependencies": "The range conversion uses the natural-number type and comparison only. No asymptotic property or computational bound enters Lean.",
+      "hypotheses": "The lower bound is inclusive and is imposed after the vertex labels have been fixed for the entire growth process.",
+      "nonvacuity": "Generation three exists in the source model and is exhibited explicitly by the authors in their first figure and count table.",
+      "quantifiers": "The statement ranges over every generation from three onward. Every integer in that range is a natural number in Lean.",
+      "scope_and_credit": "The bound comes from Equation Fifty-Six and the appendix conjecture, which both address all generations in this range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused values for step zero and for nonparents do not enter the recursion. Extending labels to that domain is harmless for the unlabeled deterministic model.",
+      "clause": "fresh-vertex-labels",
+      "conclusion": "Every label used at a step differs from every older used label and from the root, so the addition is fresh with respect to the whole previous complex.",
+      "definitions": "Uncurrying the label function makes its injectivity a statement about pairs, so distinct rounds or distinct parents give distinct labels.",
+      "dependencies": "Decidable equality supplies finite-set operations and the remaining assumptions are only the two explicit conditions on the labels.",
+      "hypotheses": "The two implications require global pairwise distinctness and exclude the root from every label. Actual parent faces use only positive steps.",
+      "nonvacuity": "A countable vertex type can encode every step and finite parent pair by a distinct positive natural number with zero reserved for the root.",
+      "quantifiers": "The proposition accepts every vertex type with decidable equality, a root vertex, and a label function on step and finite face pairs.",
+      "scope_and_credit": "Global labels implement the fresh vertices in the original unconstrained growth model. Their particular names do not affect any count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes the new singleton, while the full subset contributes the extension of the whole parent. At the first step the old and new vertices and their edge occur.",
+      "clause": "unconstrained-growth",
+      "conclusion": "The result is the recursively defined collection of nonempty simplices used by the paper, with each geometric face counted once as a finite set.",
+      "definitions": "The singleton outer finset stores the root singleton. The union keeps all previous faces and adds the fresh vertex to each subset of each parent.",
+      "dependencies": "The clause unfolds natural-number recursion, finite unions, the powerset, its image, and finite-set insertion from the target.",
+      "hypotheses": "Parents are automatically nonempty because the seed is a singleton face and every new face contains a fresh vertex. There is no dimension cutoff.",
+      "nonvacuity": "The seed supplies a nonempty family of faces at every stage. Extending a largest face realizes the next dimension in this unconstrained model.",
+      "quantifiers": "The natural-number recursion starts at generation zero and updates over all faces in the previous generation at each successor step.",
+      "scope_and_credit": "This is the single-vertex model in the abstract and Section Two subsection A, with its nonempty faces indexed by their vertex sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The face itself fails the one-more-vertex test. A containing face two or more dimensions higher also fails it.",
+      "clause": "upper-degree-definition",
+      "conclusion": "The cardinality of the filter is the paper's upper degree, including degree zero when there is no containing face of the required size.",
+      "definitions": "Inclusion identifies the containing face and the one-vertex cardinality increment is equivalent to an increase in dimension by exactly one.",
+      "dependencies": "Only finite-set inclusion, cardinality and filtering are needed to interpret this definition. An orientation or a probabilistic law is unnecessary.",
+      "hypotheses": "The counted face is taken from the current complex by the finite filter, and the multiplicity filter uses the degree only on faces of that complex.",
+      "nonvacuity": "At generation three the example includes edges with degrees zero and three, illustrating both an empty and a nonempty coface filter.",
+      "quantifiers": "For a face at the chosen generation, every possible containing face in that same generation is considered.",
+      "scope_and_credit": "The introduction defines the upper degree in this way. The same-generation and unit dimension increment are part of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For generation three the filter selects exactly the two-vertex faces, so the target is the edge-degree array in the source example.",
+      "clause": "codimension-two-multiplicity",
+      "conclusion": "The filter cardinality counts occurrences of the degree among faces in the codimension-two slice, rather than counting distinct degree values.",
+      "definitions": "A face of dimension two less than the generation has one fewer vertex than the generation index. The filter then imposes exact equality of its upper degree.",
+      "dependencies": "The count depends on the same finite complex and upper-degree function used by the earlier clauses and uses finite-set cardinality.",
+      "hypotheses": "The bound of three makes the dimension nonnegative and ensures that natural subtraction gives the intended positive face size.",
+      "nonvacuity": "The third generation has twenty-three edges according to the paper and the four entries of its example account for them.",
+      "quantifiers": "The multiplicity function is defined at every natural upper-degree value for each allowed generation, including values that occur zero times.",
+      "scope_and_credit": "This represents the degeneracies introduced before Equation Forty-Seven and specializes them to the slice in Equation Fifty-Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At generation three this product is one hundred twenty, giving five faces, as in the published preprint example. The appendix's printed denominator two would give sixty.",
+      "clause": "degree-zero-formula",
+      "conclusion": "Multiplying the zero-degree count by twenty-four gives the product of the generation minus two, the generation minus one, the generation, and three times the generation plus eleven.",
+      "definitions": "Multiplicity zero is the count of faces in the fixed slice with no containing face one dimension higher.",
+      "dependencies": "The body uses the denominator in the main text. The source's exact zero-degree identity and simplex-count formula also support that denominator.",
+      "hypotheses": "The lower bound makes both generation differences ordinary nonnegative differences, and the positive denominator permits clearing it.",
+      "nonvacuity": "The degree-zero class is witnessed at the first allowed generation by the source's five edges of upper degree zero.",
+      "quantifiers": "The identity holds at degree zero for every generation from three onward, with the same vertex data as the other identities.",
+      "scope_and_credit": "Equation Fifty-Six gives twenty-four, consistent with Equations Forty-Eight, Fifty-Four and Fourteen. The denominator printed in Appendix A is a typographical discrepancy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At generation three the right side is twenty-four and yields twelve occurrences, in agreement with the original example.",
+      "clause": "degree-one-formula",
+      "conclusion": "Twice the degree-one count equals the generation times the sum of its square and itself minus four, matching the cleared fraction.",
+      "definitions": "The selected faces have the prescribed size and exactly one coface one dimension higher. The exponent is the square of the generation.",
+      "dependencies": "This equation uses the target's multiplicity and natural-number arithmetic. Clearing the denominator encodes exact equality without truncating division.",
+      "hypotheses": "At generation three or larger the square plus the generation is at least twelve, so the natural subtraction of four agrees with integer arithmetic.",
+      "nonvacuity": "The finite example contains twelve faces in this class at the first generation in the range, and the stated polynomial is positive throughout that range.",
+      "quantifiers": "The equation quantifies all admissible generations and evaluates the multiplicity function at the fixed upper-degree value one.",
+      "scope_and_credit": "This is the second entry of the four counts in Equation Fifty-Six and agrees with the corresponding entry of the appendix array.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At generation three this gives three occurrences of degree two, consistent with the third-generation array in the paper.",
+      "clause": "degree-two-formula",
+      "conclusion": "Twice the multiplicity equals the product of the generation and its predecessor. The product is of adjacent integers.",
+      "definitions": "The class counts precisely the faces of codimension two with two cofaces one dimension higher.",
+      "dependencies": "Interpretation uses the finite filter for degree two and the natural-number multiplication corresponding to the exact source fraction.",
+      "hypotheses": "The generation bound ensures its predecessor is the ordinary integer predecessor, and the positive divisor two can be cleared.",
+      "nonvacuity": "The count is positive already at the least admissible generation and the source exhibits that case explicitly.",
+      "quantifiers": "Every generation from three onward is included and the fixed degree value in this clause is two.",
+      "scope_and_credit": "This is the degree-two term of Equation Fifty-Six. It also appears with the same numerator in the appendix, with the factors in the opposite order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third-generation count is three, matching the last pair of the third-generation array in the paper.",
+      "clause": "degree-three-formula",
+      "conclusion": "The degree-three multiplicity equals the generation number directly, without the denominator clearing needed for the previous entries.",
+      "definitions": "The left side is the finite count of faces in the same codimension-two slice that have three immediate cofaces.",
+      "dependencies": "This conjunct uses just the previously defined multiplicity function and equality of natural numbers in the frozen target.",
+      "hypotheses": "All hypotheses about growth and the inclusive generation threshold are inherited. No extra condition about maximum degrees is assumed.",
+      "nonvacuity": "The generation is positive across the whole stated range, so this identity asserts an actual nonempty upper-degree class.",
+      "quantifiers": "The fixed degree value is three, and the equality ranges over every generation admitted by the outer bound.",
+      "scope_and_credit": "The fourth identity is stated directly in Equation Fifty-Six and is the final pair in the complete array of Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree three is governed by its own positive count, while degree four and every larger degree are excluded. Negative degrees are not possible.",
+      "clause": "all-higher-multiplicities-vanish",
+      "conclusion": "All larger-degree counts vanish. With nonnegativity of upper degrees this makes the four listed entries an exhaustive distribution.",
+      "definitions": "Multiplicity at any such degree counts the same faces by equality of their upper degree to that value, so zero means none occur.",
+      "dependencies": "The complete-array convention in Equation Forty-Seven and Appendix A fixes the intended scope. The Lean target defines the tail directly and imports no distinct-degree theorem.",
+      "hypotheses": "The strict inequality begins at degree four and the clause retains the entire original range of generations and the unconstrained growth assumptions.",
+      "nonvacuity": "The domain of the universal clause includes degree four at every admissible generation, and the example at generation three has no such faces.",
+      "quantifiers": "For each admitted generation the nested quantifier ranges over every natural degree strictly greater than three, equivalent to the positive integers specified in the prose.",
+      "scope_and_credit": "The appendix conjectures the entire array in Equation A Four. The related distinct-degree shift can supply the support but does not determine the four multiplicities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f59a5371fc67c11968a599824b97e61627b52d5007681a0b0380a1bdf944f4ad",
+  "repository": "lean4human/L4H-20261211-101819-857D-CodimensionTwoUpperDegreeMultiplicities",
+  "reviewer_operation": "site-review-IxzddbjAormX3Mbnox_uSsoXrxMkYOgDmxzSuYXfrus",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text and Lean cover the single-vertex seed, all-parent unconstrained growth with fresh labels, the immediate upper-degree definition, the dimension and multiplicity filters, and the inclusive generation range. Each of the four counts in Equation Fifty-Six is present in order, with positive denominators cleared in the first three. The final universal clause makes the distribution exhaustive as specified by the complete array in Appendix A. The zero-degree denominator follows the main text and agrees with the authors' third-generation example, the zero-degree identity and the simplex count. The original credit belongs to Dorogovtsev and Krapivsky. The existing distinct-degree shift establishes a related support result and does not assert these multiplicities.",
+  "source_digest": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c",
+  "target_id": "proposition"
+}
