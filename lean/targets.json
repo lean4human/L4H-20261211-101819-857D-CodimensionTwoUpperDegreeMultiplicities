@@ -24,6 +24,30 @@
           "value": "这些公式给出确定性增长过程中每一代各个上度对应的余维二面数，从而确定这些面与高一维面的关联次数分布。"
         }
       },
+      "review": {
+        "boundary_cases": "Generation three is the first allowed case. The paper lists the edge multiplicities as five, twelve, three and three. This case confirms the zero-degree denominator in the main text and distinguishes it from the appendix misprint.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts four simultaneous identities for the codimension-two multiplicities and zero multiplicity at every strictly larger degree. The first three identities clear positive denominators to state exact counts.",
+          "correspondence": "A face of dimension two less than the generation has one fewer vertex than the generation index. Its up-neighbors are precisely the containing faces with one extra vertex. The global labeling preserves the paper's unlabeled model and the filters count exactly its incidences and multiplicities.",
+          "definitions": "The paper's unconstrained model starts with one vertex. Its upper degree counts incident faces one dimension higher, and its degeneracy counts faces of the given dimension and degree. The target gives finite-set definitions for all three objects.",
+          "hypotheses": "The vertex labels are globally distinct by step and parent face and avoid the root. All actual parents are nonempty. Generation is at least three, with no dimension constraint on the growth process.",
+          "reviewer": "site-review-IxzddbjAormX3Mbnox_uSsoXrxMkYOgDmxzSuYXfrus",
+          "scope": "This is the original authors' codimension-two conjecture in the fixed preprint. The nearby distinct-degree shift and the other codimension or extremal counts are separate claims. The appendix restates the same array, with a printed discrepancy for the denominator of the zero-degree term.",
+          "source_statement": "Section Two, subsection C, page six, Equation Fifty-Six and the ensuing conjecture paragraph specify the four counts. Appendix A, Equation A Four and the sentence after Equation A Five on page sixteen explicitly ask for the full array from the third generation onward."
+        },
+        "dependencies": "The target defines the growth, degree and multiplicity internally using Mathlib finite sets and natural-number operations. No upstream theorem or unformalized identity is assumed by the claim.",
+        "domains": "Generation, degree and all counts are natural numbers. The prose's integer quantifiers with the displayed lower bounds have the same domain for the two conclusions quantified there. Vertices have decidable equality and faces are finite subsets.",
+        "evidence": {
+          "audit_sha256": "ecb7cee6bbd730e8fe60bdebf753776882d8ab3f7da032329cfb76239ced532b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f59a5371fc67c11968a599824b97e61627b52d5007681a0b0380a1bdf944f4ad"
+        },
+        "nonvacuity": "Take natural numbers as vertex labels, reserve zero for the root and encode step and finite parent face pairs injectively by positive integers. The seed and the first three extensions exist, and the source explicitly exhibits the least allowed generation.",
+        "preparer": "site-publication-f437c3bc05f2e132f97d8fbf2f2d428dcc175914",
+        "reviewer": "site-review-IxzddbjAormX3Mbnox_uSsoXrxMkYOgDmxzSuYXfrus",
+        "source_sha256": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c",
+        "target_digest": "f7a9d70168865b1ae285ac88e632514abe46c11f5bdcae5e9206fc04d7505da0"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "f437c3bc05f2e132f97d8fbf2f2d428dcc175914",
         "sha256": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7a9d70168865b1ae285ac88e632514abe46c11f5bdcae5e9206fc04d7505da0"
     }
   }
