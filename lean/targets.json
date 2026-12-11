@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101819-857D-CodimensionTwoUpperDegreeMultiplicities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 3$, the upper-degree multiplicities of the faces of dimension $n-2$ in $C_n$ are given by\n\n$$\n\\begin{aligned}\nD^{(n-2)}(0,n)&=\\frac{(n-2)(n-1)n(3n+11)}{24},\\\\\nD^{(n-2)}(1,n)&=\\frac{n(n^2+n-4)}{2},\\\\\nD^{(n-2)}(2,n)&=\\frac{(n-1)n}{2},\\\\\nD^{(n-2)}(3,n)&=n.\n\\end{aligned}\n$$\n\nFor every integer $k>3$, we have $D^{(n-2)}(k,n)=0$.\n\nThe denominator $24$ in the zero-degree term is the one in the main-text equation. The appendix prints $2$ in that term. The authors' third-generation example gives $D^{(1)}(0,3)=5$.",
+          "title": "Dorogovtsev–Krapivsky conjecture on codimension-two upper-degree multiplicities",
+          "value": "The formulas give the exact number of codimension-two faces at each upper degree throughout the deterministic growth process. These counts give the full distribution of incidences with the next higher dimension."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 3$，$C_n$ 中所有 $n-2$ 维面的上度重数满足\n\n$$\n\\begin{aligned}\nD^{(n-2)}(0,n)&=\\frac{(n-2)(n-1)n(3n+11)}{24},\\\\\nD^{(n-2)}(1,n)&=\\frac{n(n^2+n-4)}{2},\\\\\nD^{(n-2)}(2,n)&=\\frac{(n-1)n}{2},\\\\\nD^{(n-2)}(3,n)&=n.\n\\end{aligned}\n$$\n\n这是完整的重数分布。对每个整数 $k>3$，都有 $D^{(n-2)}(k,n)=0$。\n\n零度项采用正文公式的分母 $24$。附录将该分母印为 $2$。作者列出的第三代例子给出 $D^{(1)}(0,3)=5$。",
+          "title": "确定性单纯复形的余维二上度重数猜想",
+          "value": "这些公式给出确定性增长过程中每一代各个上度对应的余维二面数，从而确定这些面与高一维面的关联次数分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "Section Two, subsection C, Equation Fifty-Six and the conjecture paragraph below it, page six.",
+        "path": "README.md",
+        "prior_credit": "Dorogovtsev and Krapivsky proposed these formulas for all generations in the stated range in their July 2025 preprint. They report computations through generation eight.",
+        "revision": "f437c3bc05f2e132f97d8fbf2f2d428dcc175914",
+        "sha256": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c"
+      },
+      "state": "preparing",
+      "target_digest": "f7a9d70168865b1ae285ac88e632514abe46c11f5bdcae5e9206fc04d7505da0"
+    }
+  }
 }
