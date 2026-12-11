@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every integer $n\\ge 3$, the upper-degree multiplicities of the faces of dimension $n-2$ in $C_n$ are given by",
+      "id": "generation-range",
+      "lean_fragment": "    ∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At step $s+1$, give every nonempty face $\\sigma\\in C_s$ its own fresh vertex $v_{s+1,\\sigma}$. These vertices are distinct across all step and parent-face pairs and are different from $v_0$.",
+      "id": "fresh-vertex-labels",
+      "lean_fragment": "  ∀ (V : Type) [DecidableEq V] (root : V) (newVertex : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry newVertex) →\n    (∀ s σ, newVertex s σ ≠ root) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_0=\\{\\{v_0\\}\\}$ be the complex consisting of a single vertex. At step $s+1$, give every nonempty face $\\sigma\\in C_s$ its own fresh vertex $v_{s+1,\\sigma}$. These vertices are distinct across all step and parent-face pairs and are different from $v_0$. Retain all faces of $C_s$, and for every subset $\\beta\\subseteq\\sigma$, including the empty subset, add the face $\\beta\\cup\\{v_{s+1,\\sigma}\\}$. This defines the unconstrained deterministic simplicial complex $C_{s+1}$.",
+      "id": "unconstrained-growth",
+      "lean_fragment": "      let C : Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V)) {{root}}\n          (fun s previous =>\n            previous ∪ previous.biUnion (fun σ =>\n              σ.powerset.image (fun β => insert (newVertex (s + 1) σ) β))) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A face with $d+1$ vertices has dimension $d$. Its upper degree in $C_n$ is the number of faces of $C_n$ containing it and having exactly one more vertex.",
+      "id": "upper-degree-definition",
+      "lean_fragment": "      let degree : Finset V → ℕ := fun τ =>\n        (C.filter (fun ρ => τ ⊆ ρ ∧ ρ.card = τ.card + 1)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $k$, denote by $D^{(d)}(k,n)$ the number of $d$-dimensional faces of $C_n$ whose upper degree is $k$.",
+      "id": "codimension-two-multiplicity",
+      "lean_fragment": "      let multiplicity : ℕ → ℕ := fun k =>\n        (C.filter (fun τ => τ.card = n - 1 ∧ degree τ = k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D^{(n-2)}(0,n)&=\\frac{(n-2)(n-1)n(3n+11)}{24},",
+      "id": "degree-zero-formula",
+      "lean_fragment": "      24 * multiplicity 0 = (n - 2) * (n - 1) * n * (3 * n + 11) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D^{(n-2)}(1,n)&=\\frac{n(n^2+n-4)}{2},",
+      "id": "degree-one-formula",
+      "lean_fragment": "      2 * multiplicity 1 = n * (n ^ 2 + n - 4) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D^{(n-2)}(2,n)&=\\frac{(n-1)n}{2},",
+      "id": "degree-two-formula",
+      "lean_fragment": "      2 * multiplicity 2 = (n - 1) * n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D^{(n-2)}(3,n)&=n.",
+      "id": "degree-three-formula",
+      "lean_fragment": "      multiplicity 3 = n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k>3$, we have $D^{(n-2)}(k,n)=0$.",
+      "id": "all-higher-multiplicities-vanish",
+      "lean_fragment": "      ∀ k : ℕ, 3 < k → multiplicity k = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f437c3bc05f2e132f97d8fbf2f2d428dcc175914",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes growth from one vertex by adding a fresh vertex to each existing face and keeping all resulting faces. From the third generation onward it asserts exact counts for upper degrees zero through three and no occurrences of larger degrees.",
+      "credit": "S. N. Dorogovtsev and P. L. Krapivsky posed the conjecture in the July 2025 preprint Deterministic simplicial complexes after computations through the eighth generation. The formulation follows the main text for the zero-degree count, which agrees with their third-generation example.",
+      "motivation": "The conjecture asks for the full distribution of upper degrees of faces two dimensions below the top in a deterministically growing simplicial complex. The counts refine the list of degree values by recording how often each occurs.",
+      "statement": "Prove that for every integer $n\\ge 3$, the upper-degree multiplicities of the faces of dimension $n-2$ in $C_n$ are given by\n\n$$\n\\begin{aligned}\nD^{(n-2)}(0,n)&=\\frac{(n-2)(n-1)n(3n+11)}{24},\\\\\nD^{(n-2)}(1,n)&=\\frac{n(n^2+n-4)}{2},\\\\\nD^{(n-2)}(2,n)&=\\frac{(n-1)n}{2},\\\\\nD^{(n-2)}(3,n)&=n.\n\\end{aligned}\n$$\n\nFor every integer $k>3$, we have $D^{(n-2)}(k,n)=0$.\n\nThe denominator $24$ in the zero-degree term is the one in the main-text equation. The appendix prints $2$ in that term. The authors' third-generation example gives $D^{(1)}(0,3)=5$.",
+      "title": "Dorogovtsev–Krapivsky conjecture on codimension-two upper-degree multiplicities"
+    },
+    "zh": {
+      "contribution": "形式化从单个顶点开始，为每个已有面分配各自的新顶点，并保留旧面和生成的新面。命题要求从第三代起分别给出上度为零、一、二和三的面数，同时断言不出现更大的上度。",
+      "credit": "S. N. Dorogovtsev 和 P. L. Krapivsky 在二〇二五年七月的预印本《Deterministic simplicial complexes》中，根据算到第八代的结果提出这个猜想。零上度项采用正文的数值，与原作者列出的第三代实例相符。",
+      "motivation": "这个猜想问的是确定性单纯复形中，维数比最高维少二的面具有怎样的完整上度分布。除了知道哪些上度出现，原作者还想确定每个上度出现多少次。",
+      "statement": "证明对每个整数 $n\\ge 3$，$C_n$ 中所有 $n-2$ 维面的上度重数满足\n\n$$\n\\begin{aligned}\nD^{(n-2)}(0,n)&=\\frac{(n-2)(n-1)n(3n+11)}{24},\\\\\nD^{(n-2)}(1,n)&=\\frac{n(n^2+n-4)}{2},\\\\\nD^{(n-2)}(2,n)&=\\frac{(n-1)n}{2},\\\\\nD^{(n-2)}(3,n)&=n.\n\\end{aligned}\n$$\n\n这是完整的重数分布。对每个整数 $k>3$，都有 $D^{(n-2)}(k,n)=0$。\n\n零度项采用正文公式的分母 $24$。附录将该分母印为 $2$。作者列出的第三代例子给出 $D^{(1)}(0,3)=5$。",
+      "title": "确定性单纯复形的余维二上度重数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101819-857D-CodimensionTwoUpperDegreeMultiplicities",
+  "review_scope": {
+    "boundary_cases": "Generation three is the first allowed case. The paper lists the edge multiplicities as five, twelve, three and three. This case confirms the zero-degree denominator in the main text and distinguishes it from the appendix misprint.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts four simultaneous identities for the codimension-two multiplicities and zero multiplicity at every strictly larger degree. The first three identities clear positive denominators to state exact counts.",
+      "correspondence": "A face of dimension two less than the generation has one fewer vertex than the generation index. Its up-neighbors are precisely the containing faces with one extra vertex. The global labeling preserves the paper's unlabeled model and the filters count exactly its incidences and multiplicities.",
+      "definitions": "The paper's unconstrained model starts with one vertex. Its upper degree counts incident faces one dimension higher, and its degeneracy counts faces of the given dimension and degree. The target gives finite-set definitions for all three objects.",
+      "hypotheses": "The vertex labels are globally distinct by step and parent face and avoid the root. All actual parents are nonempty. Generation is at least three, with no dimension constraint on the growth process.",
+      "reviewer": "site-review-IxzddbjAormX3Mbnox_uSsoXrxMkYOgDmxzSuYXfrus",
+      "scope": "This is the original authors' codimension-two conjecture in the fixed preprint. The nearby distinct-degree shift and the other codimension or extremal counts are separate claims. The appendix restates the same array, with a printed discrepancy for the denominator of the zero-degree term.",
+      "source_statement": "Section Two, subsection C, page six, Equation Fifty-Six and the ensuing conjecture paragraph specify the four counts. Appendix A, Equation A Four and the sentence after Equation A Five on page sixteen explicitly ask for the full array from the third generation onward."
+    },
+    "dependencies": "The target defines the growth, degree and multiplicity internally using Mathlib finite sets and natural-number operations. No upstream theorem or unformalized identity is assumed by the claim.",
+    "domains": "Generation, degree and all counts are natural numbers. The prose's integer quantifiers with the displayed lower bounds have the same domain for the two conclusions quantified there. Vertices have decidable equality and faces are finite subsets.",
+    "nonvacuity": "Take natural numbers as vertex labels, reserve zero for the root and encode step and finite parent face pairs injectively by positive integers. The seed and the first three extensions exist, and the source explicitly exhibits the least allowed generation.",
+    "preparer": "site-publication-f437c3bc05f2e132f97d8fbf2f2d428dcc175914",
+    "reviewer": "site-review-IxzddbjAormX3Mbnox_uSsoXrxMkYOgDmxzSuYXfrus",
+    "source_sha256": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c",
+    "target_digest": "f7a9d70168865b1ae285ac88e632514abe46c11f5bdcae5e9206fc04d7505da0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. N. Dorogovtsev",
+      "P. L. Krapivsky"
+    ],
+    "locator": "Section Two, subsection C, Equation Fifty-Six and the conjecture paragraph below it, page six.",
+    "path": "README.md",
+    "prior_credit": "Dorogovtsev and Krapivsky proposed these formulas for all generations in the stated range in their July 2025 preprint. They report computations through generation eight.",
+    "revision": "f437c3bc05f2e132f97d8fbf2f2d428dcc175914",
+    "sha256": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c"
+  },
+  "source_digest": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c",
+  "sources": {
+    "README.md": {
+      "sha256": "d6c2b64ce120c0234d052eecca70600d5f49b0444b72219ea9d6546439fcaa2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [DecidableEq V] (root : V) (newVertex : ℕ → Finset V → V),\n    Function.Injective (Function.uncurry newVertex) →\n    (∀ s σ, newVertex s σ ≠ root) →\n    ∀ n : ℕ, 3 ≤ n →\n      let C : Finset (Finset V) :=\n        Nat.rec (motive := fun _ => Finset (Finset V)) {{root}}\n          (fun s previous =>\n            previous ∪ previous.biUnion (fun σ =>\n              σ.powerset.image (fun β => insert (newVertex (s + 1) σ) β))) n\n      let degree : Finset V → ℕ := fun τ =>\n        (C.filter (fun ρ => τ ⊆ ρ ∧ ρ.card = τ.card + 1)).card\n      let multiplicity : ℕ → ℕ := fun k =>\n        (C.filter (fun τ => τ.card = n - 1 ∧ degree τ = k)).card\n      24 * multiplicity 0 = (n - 2) * (n - 1) * n * (3 * n + 11) ∧\n      2 * multiplicity 1 = n * (n ^ 2 + n - 4) ∧\n      2 * multiplicity 2 = (n - 1) * n ∧\n      multiplicity 3 = n ∧\n      ∀ k : ℕ, 3 < k → multiplicity k = 0\n",
+    "state": "preparing",
+    "target_digest": "f7a9d70168865b1ae285ac88e632514abe46c11f5bdcae5e9206fc04d7505da0"
+  },
+  "target_id": "proposition"
+}
